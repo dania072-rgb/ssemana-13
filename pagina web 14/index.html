@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jardín de Flores</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff6fb;
+      text-align: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Fondo floral suave */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, #ffd7e7 12%, transparent 18%),
+        radial-gradient(circle, #d6f7e3 12%, transparent 18%);
+      background-size: 140px 140px;
+      opacity: 0.18;
+      z-index: -1;
+    }
+
+    header {
+      background: #d6f7e3;
+      padding: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #3a4b40;
+    }
+
+    .hero {
+      padding: 40px 20px;
+      max-width: 700px;
+      margin: auto;
+      animation: fadeInSoft 1.4s ease;
+    }
+
+    .hero h1 {
+      color: #ff9fc9;
+      font-size: 36px;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: #6b7a75;
+      font-size: 18px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 18px;
+      background: linear-gradient(90deg, #ffb5d6, #ffd7e7);
+      color: #3a4b40;
+      padding: 12px 22px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-6px);
+    }
+
+    .gallery {
+      padding: 40px 20px 70px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    /* ✅ animaciones en cada caja */
+    .card {
+      width: 240px;
+      background: white;
+      border-radius: 15px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      animation: fadeInSoft 1s ease forwards, floatSoft 4s ease-in-out infinite;
+      transform-origin: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+    }
+
+    /* entrada escalonada */
+    .card:nth-child(1) { animation-delay: .1s; }
+    .card:nth-child(2) { animation-delay: .2s; }
+    .card:nth-child(3) { animation-delay: .3s; }
+    .card:nth-child(4) { animation-delay: .4s; }
+    .card:nth-child(5) { animation-delay: .5s; }
+    .card:nth-child(6) { animation-delay: .6s; }
+    .card:nth-child(7) { animation-delay: .7s; }
+    .card:nth-child(8) { animation-delay: .8s; }
+
+    .emoji-flower {
+      font-size: 80px;
+      height: 150px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h3 {
+      margin: 8px 0 4px;
+      color: #ff8fb4;
+    }
+
+    .desc {
+      margin: 0;
+      color: #6b7a75;
+      font-size: 15px;
+    }
+
+    footer {
+      background: #d6f7e3;
+      padding: 18px;
+      margin-top: 40px;
+      color: #3a4b40;
+    }
+
+    @keyframes fadeInSoft {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSoft {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>🌷 Jardín de Flores 🌿</header>
+
+  <section class="hero">
+    <h1>Bienvenido al Jardín</h1>
+    <p>
+Cada flor es un recordatorio silencioso:
+nada se apura para florecer,
+y aun así llega justo a tiempo.
+
+La belleza no siempre grita;
+a veces susurra en los detalles,
+en los colores suaves,
+y en lo que aprendemos a mirar con calma.
+    </p>
+
+    <a class="btn" href="#galeria">Ver más flores</a>
+  </section>
+
+  <!-- ✅ GALERÍA CON EMOJIS -->
+  <section id="galeria" class="gallery">
+    <div class="grid">
+
+      <article class="card">
+        <div class="emoji-flower">🌹</div>
+        <h3>Rosa</h3>
+        <p class="desc">Simboliza el amor profundo y la gratitud que permanece.</p>
+      </article>
+
+      <article class="card">
+        <div class="emoji-flower">🌷</div>
+        <h3>Tulipán</h3>
+        <p class="desc">Representa la calma que nace de aceptar los ciclos de la vida.</p>
+      </article>
+
+      <article class="card">
+        <div class="emoji-flower">🌼</div>
+        <h3>Margarita</h3>
+        <p class="desc">Simboliza la inocencia y la alegría que nace de lo sencillo.</p>
+      </article>
+
+      <article class="card">
+        <div class="emoji-flower">🪻</div>
+        <h3>Lavanda</h3>
+        <p class="desc">Representa la paz interior y la calma que sana el alma.</p>
+      </article>
+
+      <article class="card">
+        <div class="emoji-flower">🌻</div>
+        <h3>Girasol</h3>
+        <p class="desc">Simboliza la esperanza y la luz que busca siempre el corazón.</p>
+      </article>
+
+      <article class="card">
+        <div class="emoji-flower">🌸</div>
+        <h3>Orquídea</h3>
+        <p class="desc">Simboliza la elegancia, la rareza y la fortaleza silenciosa.</p>
+      </article>
+
+      <article class="card">
+        <div class="emoji-flower">🌺</div>
+        <h3>Lirio</h3>
+        <p class="desc">Simboliza la renovación y la pureza del corazón.</p>
+      </article>
+
+      <article class="card">
+        <div class="emoji-flower">💗</div>
+        <h3>Peonía</h3>
+        <p class="desc">Simboliza la prosperidad y la belleza del alma.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    © 2025 - Jardín de Flores - Dania Payhua 
+  </footer>
+
+</body>
+</html>
